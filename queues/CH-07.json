@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-07",
+  "name": "PLAY",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+  "journal": "https://github.com/Khayom1/Chashma/issues/12",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-073",
+      "title": "Answer target language clarity",
+      "acceptance": "Display target language during round so users know which language is requested; validate all language pairs.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-074",
+      "title": "Answer result non-color cues",
+      "acceptance": "Expose correct/wrong selection with accessible text or icons instead of color alone.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-075",
+      "title": "Round result announcement",
+      "acceptance": "Provide brief accessible announcement of correct/missed answer without excessive repeated announcements.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-076",
+      "title": "Score feedback accessibility",
+      "acceptance": "Make earned score change understandable without relying solely on a colored +value.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-077",
+      "title": "Timer accessible semantics",
+      "acceptance": "Provide a meaningful accessible timer indicator, avoiding high-frequency screen-reader chatter.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-078",
+      "title": "Answer keyboard focus visibility",
+      "acceptance": "Add reliable keyboard-visible focus for answer options and pause control; test navigation.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-079",
+      "title": "Long answer text wrapping",
+      "acceptance": "Prevent overflow or clipping on narrow screens with long words and language labels.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-080",
+      "title": "Long prompt text wrapping",
+      "acceptance": "Keep long prompt readable on narrow widths without overlapping timer/answers.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-081",
+      "title": "Touch-friendly answer hit areas",
+      "acceptance": "Check actual touch target spacing across small screens and fix problematic hit area behavior.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-082",
+      "title": "Reduced-motion play feedback",
+      "acceptance": "Verify result animations and transitions respect prefers-reduced-motion; improve any remaining issues.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-083",
+      "title": "Prompt language programmatic tag",
+      "acceptance": "Mark word language with suitable lang attributes to improve pronunciation by assistive technology.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-084",
+      "title": "Answer language programmatic tags",
+      "acceptance": "Mark each option's actual language independently; verify multilingual screen-reader compatibility.",
+      "state": "queued"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-04",
+  "name": "WORDS",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+  "journal": "https://github.com/Khayom1/Chashma/issues/9",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-037",
+      "title": "Common food vocabulary",
+      "acceptance": "Add at least 12 unambiguous everyday food trios not already present; review all three languages and normalize IDs.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-038",
+      "title": "Fruit and vegetables vocabulary",
+      "acceptance": "Add at least 12 distinct trios for produce, excluding existing entries and ambiguous senses.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-039",
+      "title": "Home and furniture vocabulary",
+      "acceptance": "Add at least 12 common object trios, using singular comparable meanings.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-040",
+      "title": "Clothing vocabulary",
+      "acceptance": "Add at least 12 basic garment/accessory trios, avoiding duplicate translated options.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-041",
+      "title": "School supplies vocabulary",
+      "acceptance": "Add at least 12 familiar classroom objects and learning terms; distinct trilingual meanings.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-042",
+      "title": "Transport vocabulary",
+      "acceptance": "Add at least 12 everyday transport nouns with clear contextual meanings.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-043",
+      "title": "Animals vocabulary",
+      "acceptance": "Add at least 12 familiar animals with accurate Tajik, Russian and English names.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-044",
+      "title": "Weather and landscape vocabulary",
+      "acceptance": "Add at least 12 distinct nature/weather trios beyond current entries.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-045",
+      "title": "Human body vocabulary",
+      "acceptance": "Add at least 12 straightforward anatomical terms suitable for beginners.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-046",
+      "title": "Family and people vocabulary",
+      "acceptance": "Add at least 12 everyday relationship/person nouns with matching gender/meaning where applicable.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-047",
+      "title": "Everyday tools vocabulary",
+      "acceptance": "Add at least 12 concrete tools or household utensils with unambiguous translations.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-048",
+      "title": "Lexicon data validation",
+      "acceptance": "Build dedicated tests for IDs, blanks, normalization and duplicate display text across entries; resolve real ambiguities.",
+      "state": "queued"
+    }
+  ]
+}

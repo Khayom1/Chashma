@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-02",
+  "name": "CLOCK",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+  "journal": "https://github.com/Khayom1/Chashma/issues/7",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-013",
+      "title": "Timer pause/resume progress",
+      "acceptance": "Preserve visible progress relative to the original round duration; test a partial pause and resume.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-014",
+      "title": "Single pause calculation",
+      "acceptance": "Unify keyboard and button pause calculations so remaining time cannot drift; add a clock-focused test.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-015",
+      "title": "Background pause consistency",
+      "acceptance": "Confirm visibilitychange pauses exactly once and repeated hidden events do not subtract time twice.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-016",
+      "title": "Avoid keyboard shortcuts on editable targets",
+      "acceptance": "Ignore contenteditable and interactive text controls; test menu/game shortcuts.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-017",
+      "title": "Ignore held answer-key repeats",
+      "acceptance": "Prevent repeated keyboard events from selecting answers automatically in later rounds.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-018",
+      "title": "Keyboard enter button collision",
+      "acceptance": "Avoid globally starting a game when Enter is used to activate a focused menu control.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-019",
+      "title": "Round animation cleanup",
+      "acceptance": "Ensure obsolete requestAnimationFrame callbacks are canceled when rounds/screens change; test with fake clock.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-020",
+      "title": "Delayed continuation cleanup",
+      "acceptance": "Verify pending continue timeout cannot fire after menu navigation/unmount; fix stale callback issues.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-021",
+      "title": "Paused result continuation",
+      "acceptance": "Preserve a revealed round correctly across pause/resume without advancing unexpectedly.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-022",
+      "title": "Clock extraction",
+      "acceptance": "Extract small pure clock math helpers with deterministic tests while preserving UI behavior.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-023",
+      "title": "No negative remaining time",
+      "acceptance": "Clamp remaining time across large elapsed durations and time anomalies; show stable progress.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-024",
+      "title": "Manual versus system pause regression",
+      "acceptance": "Add targeted integration scenario for switching tabs after manual pause and returning without unintended resume.",
+      "state": "queued"
+    }
+  ]
+}

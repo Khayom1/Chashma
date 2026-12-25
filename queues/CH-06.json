@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-06",
+  "name": "MENU",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+  "journal": "https://github.com/Khayom1/Chashma/issues/11",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-061",
+      "title": "Language selector semantics",
+      "acceptance": "Mark selected UI language with accessible pressed/selection state, preserving all three options.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-062",
+      "title": "Mode selector semantics",
+      "acceptance": "Expose selected mode programmatically and keep keyboard/touch behavior.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-063",
+      "title": "Game-over summary semantics",
+      "acceptance": "Improve screen-reader heading, labels and summary structure without duplicating score announcement.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-064",
+      "title": "Game-over repeat action",
+      "acceptance": "Ensure replay clearly retains the current mode; verify menu-to-run and game-over replay paths.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-065",
+      "title": "About repository link",
+      "acceptance": "Replace obsolete create-repository message with an accurate project link/description in all three languages.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-066",
+      "title": "Help controls explanation",
+      "acceptance": "Explain keyboard and touch interaction, pause, three lives and mode differences in localized help.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-067",
+      "title": "Pause overlay navigation focus",
+      "acceptance": "Focus a meaningful control on pause; ensure keyboard navigation and no trapped focus.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-068",
+      "title": "Menu small-screen layout",
+      "acceptance": "Ensure mode/language/play controls fit usable phone sizes with scrolling as needed; provide visual evidence.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-069",
+      "title": "Localized title/label audit",
+      "acceptance": "Correct inconsistent or misleading translated labels, preserving original language grammar and author.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-070",
+      "title": "Localized number formatting",
+      "acceptance": "Use consistent score/count number presentation across three UI languages where useful.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-071",
+      "title": "Menu progress summary",
+      "acceptance": "Make learned count and record meaning understandable and accurate as the dictionary grows.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-072",
+      "title": "Game-over learning feedback",
+      "acceptance": "Explain correct unique-word count versus solved rounds clearly in localized statistics.",
+      "state": "queued"
+    }
+  ]
+}

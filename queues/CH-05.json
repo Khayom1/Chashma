@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-05",
+  "name": "DICTIONARY",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+  "journal": "https://github.com/Khayom1/Chashma/issues/10",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-049",
+      "title": "Search Unicode normalization",
+      "acceptance": "Normalize composed/decomposed characters and case for Tajik/Russian/English lookup; add tests.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-050",
+      "title": "Russian ё/е search support",
+      "acceptance": "Make ё and е matching tolerant without changing displayed spelling; test Russian terms.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-051",
+      "title": "Whitespace normalization",
+      "acceptance": "Handle multiple spaces and leading/trailing whitespace in search; prove empty query restores list.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-052",
+      "title": "No-results experience",
+      "acceptance": "Provide a localized empty-state for unmatched searches with accessible clear action.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-053",
+      "title": "Visible search result count",
+      "acceptance": "Show filtered versus total matches, correctly updating for each query and language.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-054",
+      "title": "Clear-search control",
+      "acceptance": "Add a thumb-friendly clear button that restores focus and all vocabulary; verify keyboard operation.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-055",
+      "title": "Learned-status semantics",
+      "acceptance": "Give learned/unlearned marks accessible text or labels, not color alone, in dictionary rows.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-056",
+      "title": "Learned-only filter",
+      "acceptance": "Add a simple filter for learned words and all words; support keyboard/touch and empty states.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-057",
+      "title": "Unlearned-only review filter",
+      "acceptance": "Offer unlearned words separately to support study; preserve query behavior and counts.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-058",
+      "title": "Search ordering relevance",
+      "acceptance": "Sort exact matches ahead of prefix/substring matches; test stable ordering and multi-language results.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-059",
+      "title": "Dictionary long-list performance",
+      "acceptance": "Avoid unnecessary expensive transforms on every render as data expands; measure or test result correctness.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-060",
+      "title": "Dictionary navigation state",
+      "acceptance": "Preserve or reset search/filter intentionally across navigation, document behavior and cover regression.",
+      "state": "queued"
+    }
+  ]
+}

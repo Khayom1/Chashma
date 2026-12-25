@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "repository": "Khayom1/Chashma",
+  "coordination_branch": "coordination/chashma-workers",
+  "source_branch": "main",
+  "initial_assignments": 120,
+  "requested_campaign_target": 800,
+  "next_task_id": "CH-121",
+  "worker_count": 10,
+  "refill_threshold": 4,
+  "created": "2026-12-25",
+  "workers": [
+    {
+      "worker_id": "CH-01",
+      "name": "CORE",
+      "domain": "Game reducer and scoring",
+      "queue": "queues/CH-01.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-01.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/6",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-02",
+      "name": "CLOCK",
+      "domain": "Timer and keyboard controller",
+      "queue": "queues/CH-02.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-02.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/7",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-03",
+      "name": "SAVE",
+      "domain": "Local progress and data durability",
+      "queue": "queues/CH-03.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-03.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/8",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-04",
+      "name": "WORDS",
+      "domain": "Verified vocabulary expansion",
+      "queue": "queues/CH-04.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-04.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/9",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-05",
+      "name": "DICTIONARY",
+      "domain": "Lexicon search and review",
+      "queue": "queues/CH-05.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-05.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/10",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-06",
+      "name": "MENU",
+      "domain": "Menu, help, game-over and UI copy",
+      "queue": "queues/CH-06.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-06.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/11",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-07",
+      "name": "PLAY",
+      "domain": "Play-screen usability and accessibility",
+      "queue": "queues/CH-07.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-07.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/12",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-08",
+      "name": "AUDIO",
+      "domain": "Original game feedback and browser resilience",
+      "queue": "queues/CH-08.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-08.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/13",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-09",
+      "name": "QA",
+      "domain": "Browser and runtime regression coverage",
+      "queue": "queues/CH-09.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-09.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/14",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    },
+    {
+      "worker_id": "CH-10",
+      "name": "DELIVERY",
+      "domain": "CI, packaging and contributor documentation",
+      "queue": "queues/CH-10.json",
+      "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-10.json",
+      "journal": "https://github.com/Khayom1/Chashma/issues/15",
+      "assigned": 12,
+      "worker_state": "NOT_STARTED"
+    }
+  ],
+  "notes": "Worker status comes from journal comments and independent PR verification, not this static manifest."
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-01",
+  "name": "CORE",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+  "journal": "https://github.com/Khayom1/Chashma/issues/6",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-001",
+      "title": "Reducer correct-answer regression",
+      "acceptance": "Test score, combo, maximum combo, learned ID and solved count in one valid answer; fix any mismatch.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-002",
+      "title": "Wrong-answer state regression",
+      "acceptance": "Verify one life lost, combo reset, unchanged earned score and picked answer; repair any failing case.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-003",
+      "title": "Timeout state regression",
+      "acceptance": "Verify timeout removes exactly one life and never awards points; do not duplicate open PR #5 deadline guard.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-004",
+      "title": "Round continuation state",
+      "acceptance": "Test next round resets picked/gain/status and carries previous run totals; fix invariant violations.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-005",
+      "title": "Game-over transition test",
+      "acceptance": "Verify exhausted lives lead to over, while surviving runs continue; no extra life deduction.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-006",
+      "title": "Pause/resume state invariant",
+      "acceptance": "Verify reducer preserves round, score, lives and status during pause/resume and ignores invalid transitions.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-007",
+      "title": "Difficulty curve regression",
+      "acceptance": "Test boundaries at solved 0, 4, 5 and later levels plus floor for both modes; preserve intended balance.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-008",
+      "title": "Scoring curve regression",
+      "acceptance": "Verify speed bonus, streak cap, rounding, and differences between Calm and Rush.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-009",
+      "title": "Non-finite scoring inputs",
+      "acceptance": "Handle non-finite input safely in scoreGain; add focused tests; preserve valid scoring.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-010",
+      "title": "Run restart isolation",
+      "acceptance": "Prove new runs start independently with no prior learned IDs, combo, score or lives leaked.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-011",
+      "title": "Unique learning progress",
+      "acceptance": "Exercise repeated correct vocabulary across rounds; count each ID once while increasing solved; fix if necessary.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-012",
+      "title": "Invalid reducer action regressions",
+      "acceptance": "Verify out-of-range choices and repeated picks/continues cannot mutate a completed round.",
+      "state": "queued"
+    }
+  ]
+}

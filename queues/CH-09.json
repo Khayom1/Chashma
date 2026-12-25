@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-09",
+  "name": "QA",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+  "journal": "https://github.com/Khayom1/Chashma/issues/14",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-097",
+      "title": "Browser game smoke harness",
+      "acceptance": "Create reproducible Playwright smoke for actual menu rendering and correct launch; use existing dependencies.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-098",
+      "title": "Calm mode end-to-end coverage",
+      "acceptance": "Exercise start, answer feedback, next round and return to menu in browser.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-099",
+      "title": "Rush mode end-to-end coverage",
+      "acceptance": "Exercise Rush gameplay and verify shorter mode behavior using deterministic test setup.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-100",
+      "title": "Keyboard gameplay coverage",
+      "acceptance": "Cover key 1/2/3 choice, Escape pause/resume and menu activation.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-101",
+      "title": "Mobile viewport smoke",
+      "acceptance": "Add automated checks at narrow phone viewport for no horizontal overflow and reachable controls.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-102",
+      "title": "Three language menu smoke",
+      "acceptance": "Verify language switch and persistence across reload; include Tajik Cyrillic text.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-103",
+      "title": "Accessibility essential smoke",
+      "acceptance": "Check names and keyboard reachability for critical menu/answer/pause controls; do not duplicate PR #1.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-104",
+      "title": "Dictionary search browser cases",
+      "acceptance": "Cover three-language queries and return-to-menu workflow; align with 05 changes.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-105",
+      "title": "Local save reload browser case",
+      "acceptance": "Verify score/preferences survive reload when saved, with isolated test data.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-106",
+      "title": "Corrupted local save browser case",
+      "acceptance": "Set invalid save in isolated browser context; verify the game still renders and can start.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-107",
+      "title": "Visibility/pause browser case",
+      "acceptance": "Exercise visibility transitions or deterministic equivalent; confirm clock behavior without flaky waits.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-108",
+      "title": "Browser error monitoring regression",
+      "acceptance": "Make QA fail on relevant uncaught client errors and document known benign platform messages.",
+      "state": "queued"
+    }
+  ]
+}

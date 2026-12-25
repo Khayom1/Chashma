@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-10",
+  "name": "DELIVERY",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+  "journal": "https://github.com/Khayom1/Chashma/issues/15",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-109",
+      "title": "Local development guide",
+      "acceptance": "Document actual Node version, npm ci, available npm scripts, development and browser smoke steps.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-110",
+      "title": "Test and verification guide",
+      "acceptance": "Document game logic tests, typecheck, lint, build and browser QA, clearly distinguishing optional environment checks.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-111",
+      "title": "PR checklist",
+      "acceptance": "Add a concise project-specific PR template with actual test evidence, task ID, non-duplication and screenshots when relevant.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-112",
+      "title": "Bug report template",
+      "acceptance": "Add structured reproducible game bug report fields, environment, language and expected/actual outcome; preserve translation guidance.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-113",
+      "title": "Vocabulary contribution guide",
+      "acceptance": "Document ID uniqueness, equivalent meaning, language validation and review criteria for adding words.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-114",
+      "title": "Gameplay reference",
+      "acceptance": "Document current Calm/Rush rules, scoring, level progression, lives and shortcuts; sync with code.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-115",
+      "title": "Privacy and storage explanation",
+      "acceptance": "Describe actual local progress storage, data held, and browser limitations without inventing policies.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-116",
+      "title": "CI test workflow",
+      "acceptance": "Implement a narrow CI job for supported Node, npm ci and actual test command; inspect existing workflows first and avoid paid extras.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-117",
+      "title": "CI typecheck/lint checks",
+      "acceptance": "Add or improve independent quality gate for typecheck/lint with concise output; do not duplicate existing workflow.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-118",
+      "title": "CI build check",
+      "acceptance": "Add safe reproducible project build verification without deployment or live DB mutation; respect existing environment contracts.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-119",
+      "title": "Dependency housekeeping guide",
+      "acceptance": "Document safe lockfile changes, pinned Node version, reproducible dependency install and review requirements.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-120",
+      "title": "Release checklist",
+      "acceptance": "Document version/release verification, phone smoke, three languages, PWA checks, and no deployment without approval.",
+      "state": "queued"
+    }
+  ]
+}

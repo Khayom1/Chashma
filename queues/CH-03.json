@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-03",
+  "name": "SAVE",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+  "journal": "https://github.com/Khayom1/Chashma/issues/8",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-025",
+      "title": "Storage parsing invalid JSON",
+      "acceptance": "Add tests and safe fallback for corrupted localStorage; avoid mutating default values.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-026",
+      "title": "Storage schema version handling",
+      "acceptance": "Explicitly handle unsupported save versions; maintain safe version-1 fallback.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-027",
+      "title": "Deduplicate learned IDs",
+      "acceptance": "Normalize duplicated saved learned IDs; test reload and preservation of unique ordering.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-028",
+      "title": "Unknown learned IDs",
+      "acceptance": "Ignore removed/unknown vocabulary IDs so learned count stays valid; test migration of stale IDs.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-029",
+      "title": "Numeric bounds for progress",
+      "acceptance": "Define safe integer handling for persisted best and bestCombo; test negative, non-finite and extreme values.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-030",
+      "title": "Save object shape validation",
+      "acceptance": "Reject malformed arrays/null/primitives and normalize valid fields; test representative cases.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-031",
+      "title": "Blocked storage resilience",
+      "acceptance": "Simulate read/write failures and ensure the application still starts with valid in-memory defaults.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-032",
+      "title": "Default save isolation",
+      "acceptance": "Prevent shared learned array aliasing between default/fallback saves; test independent calls.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-033",
+      "title": "Deterministic save round trip",
+      "acceptance": "Test all supported languages, modes and sound states round-trip through serialization.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-034",
+      "title": "Progress merge helper",
+      "acceptance": "Extract and test a pure merge of finished-run results into progress without reducing records.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-035",
+      "title": "Storage write failure signal",
+      "acceptance": "Return a safe status from writeSave for future UI diagnostics without exposing user data; prove no throw.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-036",
+      "title": "Cross-tab progress reconciliation",
+      "acceptance": "Implement/test a pure reconciliation rule that keeps monotonic records when multiple saves exist; avoid overwriting current preferences.",
+      "state": "queued"
+    }
+  ]
+}

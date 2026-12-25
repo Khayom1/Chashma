@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "worker_id": "CH-08",
+  "name": "AUDIO",
+  "revision": 1,
+  "control": "RUN",
+  "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+  "journal": "https://github.com/Khayom1/Chashma/issues/13",
+  "refill_threshold": 4,
+  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "tasks": [
+    {
+      "id": "CH-085",
+      "title": "AudioContext constructor failure",
+      "acceptance": "Prevent unsupported or throwing audio constructors from breaking play; simulate failure in tests.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-086",
+      "title": "Safe audio resume",
+      "acceptance": "Catch rejected resume promises; preserve silent gameplay and allow future retry.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-087",
+      "title": "Closed audio context recovery",
+      "acceptance": "Handle a closed context gracefully during a new user gesture without exceptions.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-088",
+      "title": "Sound effects when context unavailable",
+      "acceptance": "Verify all three public play methods safely no-op when Web Audio is absent.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-089",
+      "title": "Oscillator disposal safety",
+      "acceptance": "Ensure gain/oscillator disconnect is robust after playback and failures.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-090",
+      "title": "Rapid feedback rate limit",
+      "acceptance": "Avoid excessive overlapping or loud effects during rapid events while preserving normal feedback.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-091",
+      "title": "Audio envelope validation",
+      "acceptance": "Test generated envelopes/durations are finite, positive and safe for Web Audio parameter constraints.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-092",
+      "title": "Sound-toggle consistency",
+      "acceptance": "Verify muting stops new feedback and correct behavior resumes only after explicit sound enable.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-093",
+      "title": "Vibration fallback helper",
+      "acceptance": "Extract resilient vibration helper; handle unsupported devices/throws with tests.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-094",
+      "title": "Haptic preference consistency",
+      "acceptance": "Ensure vibration follows a clear intended preference (separate from sound if implemented); coordinate UI/storage before editing.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-095",
+      "title": "User-activation compliance",
+      "acceptance": "Verify start/toggle interactions initialize sound only through allowed browser gestures; prevent unsolicited sounds.",
+      "state": "queued"
+    },
+    {
+      "id": "CH-096",
+      "title": "Audio documentation and QA",
+      "acceptance": "Add reproducible no-audio/unsupported-browser checks for game feedback; report actual observations.",
+      "state": "queued"
+    }
+  ]
+}
