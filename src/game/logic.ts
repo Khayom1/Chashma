@@ -176,6 +176,7 @@ export function reducer(state: Phase, action: Action): Phase {
       if (state.screen !== "play" || state.play.status !== "open") return state;
       const option = state.play.round.options[action.index];
       if (!option) return state;
+      if (action.timeLeft <= 0) return { screen: "play", play: miss(state.play, null) };
       if (!option.correct) return { screen: "play", play: miss(state.play, action.index) };
       const combo = state.play.combo + 1;
       const gain = scoreGain(action.timeLeft, state.play.round.duration, state.play.combo, state.play.mode);
