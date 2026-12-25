@@ -1,4 +1,4 @@
-import { LANGS, LEXICON, type Lang, type Trio } from "@/game/lexicon";
+import { LANGS, LEXICON, type Lang, type Trio } from "./lexicon.ts";
 
 export type Mode = "calm" | "rush";
 
@@ -93,14 +93,8 @@ export function makeRound(
   avoidId?: string,
   rng: () => number = Math.random,
 ): Round {
-  let trio = pick(LEXICON, rng);
-  if (LEXICON.length > 1) {
-    let guard = 0;
-    while (trio.id === avoidId && guard < 8) {
-      trio = pick(LEXICON, rng);
-      guard += 1;
-    }
-  }
+  const eligible = LEXICON.filter((entry) => entry.id !== avoidId);
+  const trio = pick(eligible.length > 0 ? eligible : LEXICON, rng);
 
   const promptLang = pick(LANGS, rng);
   const targets = LANGS.filter((lang) => lang !== promptLang);
@@ -109,17 +103,18 @@ export function makeRound(
   const used = new Set<string>([trio.tg, trio.ru, trio.en]);
   const options: Option[] = [{ text: correctText, lang: targetLang, correct: true }];
 
-  let guard = 0;
-  while (options.length < 3 && guard < 40) {
-    guard += 1;
-    const other = pick(LEXICON, rng);
-    if (other.id === trio.id) continue;
-    const preferTarget = rng() < 0.74;
-    const lang = preferTarget ? targetLang : pick(LANGS, rng);
-    const text = other[lang];
-    if (used.has(text)) continue;
-    used.add(text);
-    options.push({ text, lang, correct: false });
+  // Sample without replacement instead of relying on a retry budget.
+  const candidates: Option[] = LEXICON.filter((entry) => entry.id !== trio.id).flatMap((entry) =>
+    LANGS.map((lang) => ({ text: entry[lang], lang, correct: false })),
+  );
+  while (options.length < 3) {
+    const available = candidates.filter((option) => !used.has(option.text));
+    if (available.length === 0) break;
+    const preferred = available.filter((option) => option.lang === targetLang);
+    const pool = rng() < 0.74 && preferred.length > 0 ? preferred : available;
+    const option = pick(pool, rng);
+    used.add(option.text);
+    options.push(option);
   }
 
   seq += 1;
