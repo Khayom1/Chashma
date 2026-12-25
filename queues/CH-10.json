@@ -2,12 +2,12 @@
   "schema": 1,
   "worker_id": "CH-10",
   "name": "DELIVERY",
-  "revision": 1,
-  "control": "RUN",
+  "revision": 2,
+  "control": "PAUSE",
   "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
   "journal": "https://github.com/Khayom1/Chashma/issues/15",
   "refill_threshold": 4,
-  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "coordinator_note": "Paused by owner handoff to sole CODEX worker. Do not implement from this queue; source tasks are preserved and consolidated in branch chashma-codex, CODEX_QUEUE.json. Wait for an explicit new assignment.",
   "tasks": [
     {
       "id": "CH-109",

@@ -2,12 +2,12 @@
   "schema": 1,
   "worker_id": "CH-09",
   "name": "QA",
-  "revision": 1,
-  "control": "RUN",
+  "revision": 2,
+  "control": "PAUSE",
   "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
   "journal": "https://github.com/Khayom1/Chashma/issues/14",
   "refill_threshold": 4,
-  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "coordinator_note": "Paused by owner handoff to sole CODEX worker. Do not implement from this queue; source tasks are preserved and consolidated in branch chashma-codex, CODEX_QUEUE.json. Wait for an explicit new assignment.",
   "tasks": [
     {
       "id": "CH-097",

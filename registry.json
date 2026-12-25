@@ -18,7 +18,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-01.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/6",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "STARTED; no task progress journaled"
     },
     {
       "worker_id": "CH-02",
@@ -28,7 +29,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-02.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/7",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "BLOCKED: 404; no task accepted"
     },
     {
       "worker_id": "CH-03",
@@ -38,7 +40,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-03.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/8",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-04",
@@ -48,7 +51,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-04.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/9",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-05",
@@ -58,7 +62,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-05.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/10",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-06",
@@ -68,7 +73,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-06.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/11",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-07",
@@ -78,7 +84,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-07.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/12",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-08",
@@ -88,7 +95,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-08.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/13",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-09",
@@ -98,7 +106,8 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-09.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/14",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     },
     {
       "worker_id": "CH-10",
@@ -108,8 +117,18 @@
       "queue_url": "https://github.com/Khayom1/Chashma/blob/coordination/chashma-workers/queues/CH-10.json",
       "journal": "https://github.com/Khayom1/Chashma/issues/15",
       "assigned": 12,
-      "worker_state": "NOT_STARTED"
+      "worker_state": "PAUSED_BY_HANDOFF",
+      "last_observed": "NOT_STARTED"
     }
   ],
-  "notes": "Worker status comes from journal comments and independent PR verification, not this static manifest."
+  "notes": "Worker status comes from journal comments and independent PR verification, not this static manifest.",
+  "mode": "CODEX_SINGLE_WORKER",
+  "codex": {
+    "branch": "chashma-codex",
+    "queue": "CODEX_QUEUE.json",
+    "runbook": "CODEX_RUN.md",
+    "journal": "https://github.com/Khayom1/Chashma/issues/16",
+    "assigned_initial": 120,
+    "candidate_target_ceiling": 800
+  }
 }

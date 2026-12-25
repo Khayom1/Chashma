@@ -1,0 +1,1097 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "repository": "Khayom1/Chashma",
+  "source_branch": "main",
+  "coordination_branch": "chashma-codex",
+  "worker_id": "CODEX",
+  "control": "RUN",
+  "initial_candidate_count": 120,
+  "candidate_ceiling": 800,
+  "remaining_candidate_capacity": 680,
+  "next_task_id": "CH-121",
+  "journal": "https://github.com/Khayom1/Chashma/issues/16",
+  "notes": "120 previously prepared tasks, not 800 validated tasks. Re-evaluate every task for current need and non-duplication. Additional candidate tasks require concrete evidence of distinct product needs; do not fill a quota. Status evidence belongs in the journal. Do not create artificial, duplicate or empty PRs.",
+  "tasks": [
+    {
+      "id": "CH-001",
+      "title": "Reducer correct-answer regression",
+      "acceptance": "Test score, combo, maximum combo, learned ID and solved count in one valid answer; fix any mismatch.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-002",
+      "title": "Wrong-answer state regression",
+      "acceptance": "Verify one life lost, combo reset, unchanged earned score and picked answer; repair any failing case.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-003",
+      "title": "Timeout state regression",
+      "acceptance": "Verify timeout removes exactly one life and never awards points; do not duplicate open PR #5 deadline guard.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-004",
+      "title": "Round continuation state",
+      "acceptance": "Test next round resets picked/gain/status and carries previous run totals; fix invariant violations.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-005",
+      "title": "Game-over transition test",
+      "acceptance": "Verify exhausted lives lead to over, while surviving runs continue; no extra life deduction.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-006",
+      "title": "Pause/resume state invariant",
+      "acceptance": "Verify reducer preserves round, score, lives and status during pause/resume and ignores invalid transitions.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-007",
+      "title": "Difficulty curve regression",
+      "acceptance": "Test boundaries at solved 0, 4, 5 and later levels plus floor for both modes; preserve intended balance.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-008",
+      "title": "Scoring curve regression",
+      "acceptance": "Verify speed bonus, streak cap, rounding, and differences between Calm and Rush.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-009",
+      "title": "Non-finite scoring inputs",
+      "acceptance": "Handle non-finite input safely in scoreGain; add focused tests; preserve valid scoring.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-010",
+      "title": "Run restart isolation",
+      "acceptance": "Prove new runs start independently with no prior learned IDs, combo, score or lives leaked.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-011",
+      "title": "Unique learning progress",
+      "acceptance": "Exercise repeated correct vocabulary across rounds; count each ID once while increasing solved; fix if necessary.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-012",
+      "title": "Invalid reducer action regressions",
+      "acceptance": "Verify out-of-range choices and repeated picks/continues cannot mutate a completed round.",
+      "state": "queued",
+      "original_worker": "CH-01",
+      "scope": "src/game/logic.ts; src/game/logic.test.ts (exclude PR #3/#5 work)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-013",
+      "title": "Timer pause/resume progress",
+      "acceptance": "Preserve visible progress relative to the original round duration; test a partial pause and resume.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-014",
+      "title": "Single pause calculation",
+      "acceptance": "Unify keyboard and button pause calculations so remaining time cannot drift; add a clock-focused test.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-015",
+      "title": "Background pause consistency",
+      "acceptance": "Confirm visibilitychange pauses exactly once and repeated hidden events do not subtract time twice.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-016",
+      "title": "Avoid keyboard shortcuts on editable targets",
+      "acceptance": "Ignore contenteditable and interactive text controls; test menu/game shortcuts.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-017",
+      "title": "Ignore held answer-key repeats",
+      "acceptance": "Prevent repeated keyboard events from selecting answers automatically in later rounds.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-018",
+      "title": "Keyboard enter button collision",
+      "acceptance": "Avoid globally starting a game when Enter is used to activate a focused menu control.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-019",
+      "title": "Round animation cleanup",
+      "acceptance": "Ensure obsolete requestAnimationFrame callbacks are canceled when rounds/screens change; test with fake clock.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-020",
+      "title": "Delayed continuation cleanup",
+      "acceptance": "Verify pending continue timeout cannot fire after menu navigation/unmount; fix stale callback issues.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-021",
+      "title": "Paused result continuation",
+      "acceptance": "Preserve a revealed round correctly across pause/resume without advancing unexpectedly.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-022",
+      "title": "Clock extraction",
+      "acceptance": "Extract small pure clock math helpers with deterministic tests while preserving UI behavior.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-023",
+      "title": "No negative remaining time",
+      "acceptance": "Clamp remaining time across large elapsed durations and time anomalies; show stable progress.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-024",
+      "title": "Manual versus system pause regression",
+      "acceptance": "Add targeted integration scenario for switching tabs after manual pause and returning without unintended resume.",
+      "state": "queued",
+      "original_worker": "CH-02",
+      "scope": "src/game/ChashmaGame.tsx controller only; new clock/input helpers/tests; avoid #5 deadline guard",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-025",
+      "title": "Storage parsing invalid JSON",
+      "acceptance": "Add tests and safe fallback for corrupted localStorage; avoid mutating default values.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-026",
+      "title": "Storage schema version handling",
+      "acceptance": "Explicitly handle unsupported save versions; maintain safe version-1 fallback.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-027",
+      "title": "Deduplicate learned IDs",
+      "acceptance": "Normalize duplicated saved learned IDs; test reload and preservation of unique ordering.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-028",
+      "title": "Unknown learned IDs",
+      "acceptance": "Ignore removed/unknown vocabulary IDs so learned count stays valid; test migration of stale IDs.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-029",
+      "title": "Numeric bounds for progress",
+      "acceptance": "Define safe integer handling for persisted best and bestCombo; test negative, non-finite and extreme values.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-030",
+      "title": "Save object shape validation",
+      "acceptance": "Reject malformed arrays/null/primitives and normalize valid fields; test representative cases.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-031",
+      "title": "Blocked storage resilience",
+      "acceptance": "Simulate read/write failures and ensure the application still starts with valid in-memory defaults.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-032",
+      "title": "Default save isolation",
+      "acceptance": "Prevent shared learned array aliasing between default/fallback saves; test independent calls.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-033",
+      "title": "Deterministic save round trip",
+      "acceptance": "Test all supported languages, modes and sound states round-trip through serialization.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-034",
+      "title": "Progress merge helper",
+      "acceptance": "Extract and test a pure merge of finished-run results into progress without reducing records.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-035",
+      "title": "Storage write failure signal",
+      "acceptance": "Return a safe status from writeSave for future UI diagnostics without exposing user data; prove no throw.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-036",
+      "title": "Cross-tab progress reconciliation",
+      "acceptance": "Implement/test a pure reconciliation rule that keeps monotonic records when multiple saves exist; avoid overwriting current preferences.",
+      "state": "queued",
+      "original_worker": "CH-03",
+      "scope": "src/game/storage.ts; new storage tests; coordinate UI integration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-037",
+      "title": "Common food vocabulary",
+      "acceptance": "Add at least 12 unambiguous everyday food trios not already present; review all three languages and normalize IDs.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-038",
+      "title": "Fruit and vegetables vocabulary",
+      "acceptance": "Add at least 12 distinct trios for produce, excluding existing entries and ambiguous senses.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-039",
+      "title": "Home and furniture vocabulary",
+      "acceptance": "Add at least 12 common object trios, using singular comparable meanings.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-040",
+      "title": "Clothing vocabulary",
+      "acceptance": "Add at least 12 basic garment/accessory trios, avoiding duplicate translated options.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-041",
+      "title": "School supplies vocabulary",
+      "acceptance": "Add at least 12 familiar classroom objects and learning terms; distinct trilingual meanings.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-042",
+      "title": "Transport vocabulary",
+      "acceptance": "Add at least 12 everyday transport nouns with clear contextual meanings.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-043",
+      "title": "Animals vocabulary",
+      "acceptance": "Add at least 12 familiar animals with accurate Tajik, Russian and English names.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-044",
+      "title": "Weather and landscape vocabulary",
+      "acceptance": "Add at least 12 distinct nature/weather trios beyond current entries.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-045",
+      "title": "Human body vocabulary",
+      "acceptance": "Add at least 12 straightforward anatomical terms suitable for beginners.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-046",
+      "title": "Family and people vocabulary",
+      "acceptance": "Add at least 12 everyday relationship/person nouns with matching gender/meaning where applicable.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-047",
+      "title": "Everyday tools vocabulary",
+      "acceptance": "Add at least 12 concrete tools or household utensils with unambiguous translations.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-048",
+      "title": "Lexicon data validation",
+      "acceptance": "Build dedicated tests for IDs, blanks, normalization and duplicate display text across entries; resolve real ambiguities.",
+      "state": "queued",
+      "original_worker": "CH-04",
+      "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-049",
+      "title": "Search Unicode normalization",
+      "acceptance": "Normalize composed/decomposed characters and case for Tajik/Russian/English lookup; add tests.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-050",
+      "title": "Russian ё/е search support",
+      "acceptance": "Make ё and е matching tolerant without changing displayed spelling; test Russian terms.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-051",
+      "title": "Whitespace normalization",
+      "acceptance": "Handle multiple spaces and leading/trailing whitespace in search; prove empty query restores list.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-052",
+      "title": "No-results experience",
+      "acceptance": "Provide a localized empty-state for unmatched searches with accessible clear action.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-053",
+      "title": "Visible search result count",
+      "acceptance": "Show filtered versus total matches, correctly updating for each query and language.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-054",
+      "title": "Clear-search control",
+      "acceptance": "Add a thumb-friendly clear button that restores focus and all vocabulary; verify keyboard operation.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-055",
+      "title": "Learned-status semantics",
+      "acceptance": "Give learned/unlearned marks accessible text or labels, not color alone, in dictionary rows.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-056",
+      "title": "Learned-only filter",
+      "acceptance": "Add a simple filter for learned words and all words; support keyboard/touch and empty states.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-057",
+      "title": "Unlearned-only review filter",
+      "acceptance": "Offer unlearned words separately to support study; preserve query behavior and counts.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-058",
+      "title": "Search ordering relevance",
+      "acceptance": "Sort exact matches ahead of prefix/substring matches; test stable ordering and multi-language results.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-059",
+      "title": "Dictionary long-list performance",
+      "acceptance": "Avoid unnecessary expensive transforms on every render as data expands; measure or test result correctness.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-060",
+      "title": "Dictionary navigation state",
+      "acceptance": "Preserve or reset search/filter intentionally across navigation, document behavior and cover regression.",
+      "state": "queued",
+      "original_worker": "CH-05",
+      "scope": "Lexicon component (extract helper/module if needed); separate lexicon-search tests; coordinate i18n keys with 06",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-061",
+      "title": "Language selector semantics",
+      "acceptance": "Mark selected UI language with accessible pressed/selection state, preserving all three options.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-062",
+      "title": "Mode selector semantics",
+      "acceptance": "Expose selected mode programmatically and keep keyboard/touch behavior.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-063",
+      "title": "Game-over summary semantics",
+      "acceptance": "Improve screen-reader heading, labels and summary structure without duplicating score announcement.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-064",
+      "title": "Game-over repeat action",
+      "acceptance": "Ensure replay clearly retains the current mode; verify menu-to-run and game-over replay paths.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-065",
+      "title": "About repository link",
+      "acceptance": "Replace obsolete create-repository message with an accurate project link/description in all three languages.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-066",
+      "title": "Help controls explanation",
+      "acceptance": "Explain keyboard and touch interaction, pause, three lives and mode differences in localized help.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-067",
+      "title": "Pause overlay navigation focus",
+      "acceptance": "Focus a meaningful control on pause; ensure keyboard navigation and no trapped focus.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-068",
+      "title": "Menu small-screen layout",
+      "acceptance": "Ensure mode/language/play controls fit usable phone sizes with scrolling as needed; provide visual evidence.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-069",
+      "title": "Localized title/label audit",
+      "acceptance": "Correct inconsistent or misleading translated labels, preserving original language grammar and author.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-070",
+      "title": "Localized number formatting",
+      "acceptance": "Use consistent score/count number presentation across three UI languages where useful.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-071",
+      "title": "Menu progress summary",
+      "acceptance": "Make learned count and record meaning understandable and accurate as the dictionary grows.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-072",
+      "title": "Game-over learning feedback",
+      "acceptance": "Explain correct unique-word count versus solved rounds clearly in localized statistics.",
+      "state": "queued",
+      "original_worker": "CH-06",
+      "scope": "Menu/About/Overlay/Over/ModeButton/LangSwitch in ChashmaGame.tsx; i18n.ts (coordinate keys)",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-073",
+      "title": "Answer target language clarity",
+      "acceptance": "Display target language during round so users know which language is requested; validate all language pairs.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-074",
+      "title": "Answer result non-color cues",
+      "acceptance": "Expose correct/wrong selection with accessible text or icons instead of color alone.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-075",
+      "title": "Round result announcement",
+      "acceptance": "Provide brief accessible announcement of correct/missed answer without excessive repeated announcements.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-076",
+      "title": "Score feedback accessibility",
+      "acceptance": "Make earned score change understandable without relying solely on a colored +value.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-077",
+      "title": "Timer accessible semantics",
+      "acceptance": "Provide a meaningful accessible timer indicator, avoiding high-frequency screen-reader chatter.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-078",
+      "title": "Answer keyboard focus visibility",
+      "acceptance": "Add reliable keyboard-visible focus for answer options and pause control; test navigation.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-079",
+      "title": "Long answer text wrapping",
+      "acceptance": "Prevent overflow or clipping on narrow screens with long words and language labels.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-080",
+      "title": "Long prompt text wrapping",
+      "acceptance": "Keep long prompt readable on narrow widths without overlapping timer/answers.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-081",
+      "title": "Touch-friendly answer hit areas",
+      "acceptance": "Check actual touch target spacing across small screens and fix problematic hit area behavior.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-082",
+      "title": "Reduced-motion play feedback",
+      "acceptance": "Verify result animations and transitions respect prefers-reduced-motion; improve any remaining issues.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-083",
+      "title": "Prompt language programmatic tag",
+      "acceptance": "Mark word language with suitable lang attributes to improve pronunciation by assistive technology.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-084",
+      "title": "Answer language programmatic tags",
+      "acceptance": "Mark each option's actual language independently; verify multilingual screen-reader compatibility.",
+      "state": "queued",
+      "original_worker": "CH-07",
+      "scope": "PlayView component; game-specific styles only; coordinate shared i18n with 06; exclude PR #1/#5",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-085",
+      "title": "AudioContext constructor failure",
+      "acceptance": "Prevent unsupported or throwing audio constructors from breaking play; simulate failure in tests.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-086",
+      "title": "Safe audio resume",
+      "acceptance": "Catch rejected resume promises; preserve silent gameplay and allow future retry.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-087",
+      "title": "Closed audio context recovery",
+      "acceptance": "Handle a closed context gracefully during a new user gesture without exceptions.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-088",
+      "title": "Sound effects when context unavailable",
+      "acceptance": "Verify all three public play methods safely no-op when Web Audio is absent.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-089",
+      "title": "Oscillator disposal safety",
+      "acceptance": "Ensure gain/oscillator disconnect is robust after playback and failures.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-090",
+      "title": "Rapid feedback rate limit",
+      "acceptance": "Avoid excessive overlapping or loud effects during rapid events while preserving normal feedback.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-091",
+      "title": "Audio envelope validation",
+      "acceptance": "Test generated envelopes/durations are finite, positive and safe for Web Audio parameter constraints.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-092",
+      "title": "Sound-toggle consistency",
+      "acceptance": "Verify muting stops new feedback and correct behavior resumes only after explicit sound enable.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-093",
+      "title": "Vibration fallback helper",
+      "acceptance": "Extract resilient vibration helper; handle unsupported devices/throws with tests.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-094",
+      "title": "Haptic preference consistency",
+      "acceptance": "Ensure vibration follows a clear intended preference (separate from sound if implemented); coordinate UI/storage before editing.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-095",
+      "title": "User-activation compliance",
+      "acceptance": "Verify start/toggle interactions initialize sound only through allowed browser gestures; prevent unsolicited sounds.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-096",
+      "title": "Audio documentation and QA",
+      "acceptance": "Add reproducible no-audio/unsupported-browser checks for game feedback; report actual observations.",
+      "state": "queued",
+      "original_worker": "CH-08",
+      "scope": "src/game/audio.ts; new audio/haptic helpers/tests; coordinate controller/UI changes with 02",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-097",
+      "title": "Browser game smoke harness",
+      "acceptance": "Create reproducible Playwright smoke for actual menu rendering and correct launch; use existing dependencies.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-098",
+      "title": "Calm mode end-to-end coverage",
+      "acceptance": "Exercise start, answer feedback, next round and return to menu in browser.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-099",
+      "title": "Rush mode end-to-end coverage",
+      "acceptance": "Exercise Rush gameplay and verify shorter mode behavior using deterministic test setup.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-100",
+      "title": "Keyboard gameplay coverage",
+      "acceptance": "Cover key 1/2/3 choice, Escape pause/resume and menu activation.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-101",
+      "title": "Mobile viewport smoke",
+      "acceptance": "Add automated checks at narrow phone viewport for no horizontal overflow and reachable controls.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-102",
+      "title": "Three language menu smoke",
+      "acceptance": "Verify language switch and persistence across reload; include Tajik Cyrillic text.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-103",
+      "title": "Accessibility essential smoke",
+      "acceptance": "Check names and keyboard reachability for critical menu/answer/pause controls; do not duplicate PR #1.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-104",
+      "title": "Dictionary search browser cases",
+      "acceptance": "Cover three-language queries and return-to-menu workflow; align with 05 changes.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-105",
+      "title": "Local save reload browser case",
+      "acceptance": "Verify score/preferences survive reload when saved, with isolated test data.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-106",
+      "title": "Corrupted local save browser case",
+      "acceptance": "Set invalid save in isolated browser context; verify the game still renders and can start.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-107",
+      "title": "Visibility/pause browser case",
+      "acceptance": "Exercise visibility transitions or deterministic equivalent; confirm clock behavior without flaky waits.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-108",
+      "title": "Browser error monitoring regression",
+      "acceptance": "Make QA fail on relevant uncaught client errors and document known benign platform messages.",
+      "state": "queued",
+      "original_worker": "CH-09",
+      "scope": "new tests under tests/ or game test files distinct from 01-08; coordinate script registration",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-109",
+      "title": "Local development guide",
+      "acceptance": "Document actual Node version, npm ci, available npm scripts, development and browser smoke steps.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-110",
+      "title": "Test and verification guide",
+      "acceptance": "Document game logic tests, typecheck, lint, build and browser QA, clearly distinguishing optional environment checks.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-111",
+      "title": "PR checklist",
+      "acceptance": "Add a concise project-specific PR template with actual test evidence, task ID, non-duplication and screenshots when relevant.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-112",
+      "title": "Bug report template",
+      "acceptance": "Add structured reproducible game bug report fields, environment, language and expected/actual outcome; preserve translation guidance.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-113",
+      "title": "Vocabulary contribution guide",
+      "acceptance": "Document ID uniqueness, equivalent meaning, language validation and review criteria for adding words.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-114",
+      "title": "Gameplay reference",
+      "acceptance": "Document current Calm/Rush rules, scoring, level progression, lives and shortcuts; sync with code.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-115",
+      "title": "Privacy and storage explanation",
+      "acceptance": "Describe actual local progress storage, data held, and browser limitations without inventing policies.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-116",
+      "title": "CI test workflow",
+      "acceptance": "Implement a narrow CI job for supported Node, npm ci and actual test command; inspect existing workflows first and avoid paid extras.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-117",
+      "title": "CI typecheck/lint checks",
+      "acceptance": "Add or improve independent quality gate for typecheck/lint with concise output; do not duplicate existing workflow.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-118",
+      "title": "CI build check",
+      "acceptance": "Add safe reproducible project build verification without deployment or live DB mutation; respect existing environment contracts.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-119",
+      "title": "Dependency housekeeping guide",
+      "acceptance": "Document safe lockfile changes, pinned Node version, reproducible dependency install and review requirements.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    },
+    {
+      "id": "CH-120",
+      "title": "Release checklist",
+      "acceptance": "Document version/release verification, phone smoke, three languages, PWA checks, and no deployment without approval.",
+      "state": "queued",
+      "original_worker": "CH-10",
+      "scope": "README.md; docs/; .github/ and new project-owned scripts; do not overwrite platform-owned Grok/PWA/auth helpers",
+      "assignee": "CODEX"
+    }
+  ]
+}

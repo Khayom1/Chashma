@@ -2,12 +2,12 @@
   "schema": 1,
   "worker_id": "CH-04",
   "name": "WORDS",
-  "revision": 1,
-  "control": "RUN",
+  "revision": 2,
+  "control": "PAUSE",
   "scope": "src/game/lexicon.ts and dedicated lexicon data tests",
   "journal": "https://github.com/Khayom1/Chashma/issues/9",
   "refill_threshold": 4,
-  "coordinator_note": "Read current main and open PRs before each assignment. Queue is coordinator-owned. Post status in journal. Do not duplicate or manufacture work.",
+  "coordinator_note": "Paused by owner handoff to sole CODEX worker. Do not implement from this queue; source tasks are preserved and consolidated in branch chashma-codex, CODEX_QUEUE.json. Wait for an explicit new assignment.",
   "tasks": [
     {
       "id": "CH-037",
