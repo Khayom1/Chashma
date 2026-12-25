@@ -373,7 +373,7 @@ function PlayView({
         <div ref={fillRef} className="h-full origin-left bg-spring" style={{ transform: "scaleX(1)" }} />
       </div>
       <div className="mt-3 flex items-center justify-between">
-        <div className="flex items-center gap-1.5" aria-label={t(ui, "lives")}>
+        <div className="flex items-center gap-1.5" role="img" aria-label={`${t(ui, "lives")}: ${play.lives}/3`}>
           {[0, 1, 2].map((slot) => (
             <span
               key={slot}
