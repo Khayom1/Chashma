@@ -135,8 +135,20 @@ export function ChashmaGame() {
 
   const choose = (index: number) => {
     if (screen !== "play" || !play || play.status !== "open" || lockRef.current) return;
-    lockRef.current = true;
     const option = play.round.options[index];
+    if (!option) return;
+    const left = timeLeft();
+    lockRef.current = true;
+    // Input can arrive after the deadline but before the next animation frame.
+    if (left <= 0) {
+      if (save.sound) {
+        unlockAudio();
+        playWrong();
+        buzz(28);
+      }
+      dispatch({ type: "timeout" });
+      return;
+    }
     if (save.sound) {
       unlockAudio();
       if (option?.correct) playCorrect();
@@ -144,7 +156,7 @@ export function ChashmaGame() {
     }
     if (option?.correct) buzz(12);
     else buzz(26);
-    dispatch({ type: "pick", index, timeLeft: timeLeft() });
+    dispatch({ type: "pick", index, timeLeft: left });
   };
 
   useEffect(() => {
